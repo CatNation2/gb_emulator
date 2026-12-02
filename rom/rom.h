@@ -8,7 +8,7 @@
 #include <string>
 #include <cstdint>
 
-typedef struct
+typedef struct __attribute__((packed))
 {
     uint8_t entry_point[4];        // 0x0100-0x0103
     uint8_t nintendo_logo[48];     // 0x0104-0x0133
@@ -34,10 +34,21 @@ typedef struct
 
 class Rom {
 public:
+    Rom() = default;
+    Rom(const Rom&) = default;
+    Rom(Rom&&) = default;
+
+    Rom& operator = (const Rom&) = default;
+    Rom& operator = (Rom&&) = default;
+
     explicit Rom(const std::string& path);
+    ~Rom() = default;
+
     const char* get_title();
     const uint8_t rom_kb_size();
     const uint8_t get_ram_size();
+    const uint8_t* get_entry();
+    uint8_t* get_cart();
 
 private:
     cartridge_t* cart;

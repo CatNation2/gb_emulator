@@ -40,6 +40,15 @@ const uint8_t Rom::rom_kb_size()
     return 32 * (1 << cart->header.rom_size);
 }
 
+const uint8_t* Rom::get_entry()
+{
+    return cart->header.entry_point;
+}
+
+uint8_t* Rom::get_cart()
+{
+    return reinterpret_cast<uint8_t*>(cart);
+}
 
 
 
